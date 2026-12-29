@@ -1,0 +1,807 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={For Almost Every k-Plane of Codimension m <= j, the Points of a Fixed Compact Set on Parallel Slices of Zero j-Dimensional Measure Have Dimension at Most m+j, and This Is Sharp},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\newcommand{\dimP}{\dim_{\mathrm P}}
+\newcommand{\Hm}{\mathcal H}
+\newcommand{\dd}{\,d}
+
+\title[Null sections of compact sets by affine planes]{For Almost Every $k$-Plane of Codimension $m\le j$, the Points of a Fixed Compact Set on Parallel Slices of Zero $j$-Dimensional Measure Have Dimension at Most $m+j$, and This Is Sharp}
+\author{Dave Goel}
+\subjclass[2020]{Primary 28A78; Secondary 28A75, 28A80, 42B10}
+\keywords{Hausdorff dimension, Hausdorff measure, plane sections, affine planes, orthogonal projections, exceptional directions, Grassmannian, Fourier analysis}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25748852}{December 29, 2026, 10:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WGRGV.WVLCV}{mathpreprints.org/WGRGV.WVLCV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Let $K\subset\mathbb{R}^{m+k}$ be a compact set, where $m\ge1$, and let $1\le j<k$ be integers. For a $k$-dimensional linear subspace $V$, consider the points $x\in K$ for which the section $K\cap(x+V)$ has zero $j$-dimensional Hausdorff measure. We prove that for almost every $V$ the set of these points has Hausdorff dimension at most $m+j$, whenever $j\ge m$ or $k\le 2j$. The bound $m+j$ is sharp. For $j\ge m$ and $0<\delta<1$ we also bound the Hausdorff dimension of the set of all $V$ for which this dimension is greater than $m+j+\delta$. In the opposite order, where the point is fixed first, we prove a result for all $1\le j<k$: outside a set of points $x$ of dimension at most $m+j$, the subspaces $V$ for which $K\cap(x+V)$ has zero $j$-dimensional measure form a set of dimension at most $mk-j$, while the space of all $V$ has dimension $mk$. For $j=1$ the bound $m+1$ is the value that Yuming He conjectured, and obtained for $k=2$ and for $m=1$, for almost every $V$ and the smaller set of points $x$ that are alone in $K$ on $x+V$. In general that conjecture remains open. The proofs compare projected measures with their translates and averages parallel to the projected sections, and do not use a Kakeya maximal estimate.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/WGRGV.WVLCV}{mathpreprints.org/WGRGV.WVLCV} and \href{https://github.com/david44hello/paper_null_sections_affine_planes/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 10:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25748852}{doi:10.5281/zenodo.25748852} (latest \href{https://doi.org/10.5281/zenodo.25748851}{25748851}) \textperiodcentered{} \href{https://github.com/david44hello/paper_null_sections_affine_planes/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_null_sections_affine_planes/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+Let $K\subset\R^n$ be a compact set and let $V$ be a $k$-dimensional linear subspace of $\R^n$. Through every point $x\in K$ we take the affine plane $x+V$ and look at the section $K\cap(x+V)$. How many points $x$ of $K$ can lie on a small section, if $V$ is typical?
+
+Throughout, $m\ge1$ and $1\le j<k$ are integers, $n=m+k$, and $G(n,k)$ is the set of all $k$-dimensional linear subspaces of $\R^n$ with its rotation-invariant probability measure. ``Almost every $V$'' refers to this measure. We write $\Hm^j$ for $j$-dimensional Hausdorff measure, $\dimH$ for Hausdorff dimension and $\dimP$ for packing dimension. The distance of two subspaces in $G(n,k)$ is the operator norm of the difference of the orthogonal projections onto them. With this distance, $\dimH G(n,k)=mk$. We call a section \emph{null} if its $j$-dimensional Hausdorff measure is zero, and we collect the points and the subspaces with a null section in the sets
+\begin{equation}\label{eq:sets}
+ S^j_V(K)=\{x\in K:\Hm^j(K\cap(x+V))=0\},\qquad
+ Z^j_x(K)=\{V\in G(n,k):x\in S^j_V(K)\}.
+\end{equation}
+The set $K$ is fixed first, so the exceptional set of subspaces may depend on $K$.
+
+The question comes from a problem of Yuming He about the smaller set
+\[
+ S_V(K)=\{x\in K:K\cap(x+V)=\{x\}\}
+\]
+of points that are alone in $K$ on their translate of $V$. Clearly $S_V(K)\subset S^j_V(K)$ for every $j\ge1$.
+
+\begin{conjecture}[Yuming He]\label{conj:he}
+For every integer pair $2\le k<n$ and every compact set $K\subset\R^n$,
+\[
+ \dimH S_V(K)\le n-k+1=m+1
+\]
+for almost every $V\in G(n,k)$.
+\end{conjecture}
+
+In private correspondence, Yuming He reports that the conjecture holds for $k=2$ and for $k=n-1$, that $\dimH S_V(K)\le n-k/2$ for almost every $V$ in general, and that examples show that the conjectured bound would be sharp in every dimension. The paper~\cite{GoelPacking} proves the conjecture for every compact set of packing dimension at most $n-k+2$. The paper~\cite{GoelB} gives numerical bounds for arbitrary compact sets, mostly in codimension $m=2$. In general the conjecture remains open.
+
+In this paper we allow the section to be larger. A null section may be a single point, a countable set, or an uncountable set, as long as it has zero $j$-dimensional measure. We prove the bound $m+j$ in two forms: for almost every $V$ if $j\ge m$ or $k\le2j$ (Theorem~\ref{th:direction}), and for points with many null sections (Theorem~\ref{th:point}). Table~\ref{tab:summary} gives an overview.
+
+\begin{table}[t]
+\centering
+\caption{Conjectured and proved upper bounds for the Hausdorff dimension of sets of points of a compact set $K\subset\R^{m+k}$. In the last two rows $1\le j<k$, and the bound is attained (Proposition~\ref{pr:sharp}).}\label{tab:summary}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Points $x\in K$ that are counted & Range & Bound & Source \\
+\midrule
+$x$ alone on $x+V$, for almost every $V$ & $2\le k<n$ & $m+1$ & conjecture of Yuming He \\
+\quad the same & $k=2$ or $m=1$ & $m+1$ & Yuming He \\
+\quad the same & $\dimP K\le m+2$ & $m+1$ & \cite{GoelPacking} \\
+\quad the same & $m=2$, $k\ge3$ & below $7/2$ & \cite{GoelB} \\
+\addlinespace
+$\Hm^j(K\cap(x+V))=0$, for almost every $V$ & $j\ge m$ or $k\le2j$ & $m+j$ & Theorem~\ref{th:direction} \\
+$\Hm^j(K\cap(x+V))=0$ for more than & every $m$, $j$, $k$ & $m+j$ & Theorem~\ref{th:point} \\
+\quad $mk-j$ dimensions of subspaces $V$ & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}
+
+In the first theorem the subspace $V$ is chosen first, and we count the points of $K$ whose section by a translate of $V$ is null.
+
+\begin{theorem}\label{th:direction}
+Let $m\ge1$ and $1\le j<k$ be integers with $j\ge m$ or $k\le2j$, and let $K\subset\R^{m+k}$ be compact. For almost every $V\in G(m+k,k)$,
+\[
+ \dimH\{x\in K:\Hm^j(K\cap(x+V))=0\}\le m+j .
+\]
+\end{theorem}
+
+In the second theorem the point is chosen first. It has no restriction beyond $1\le j<k$, and it counts the points of $K$ that have null sections in a large set of subspaces.
+
+\begin{theorem}\label{th:point}
+Let $m\ge1$ and $1\le j<k$ be integers and let $K\subset\R^{m+k}$ be compact. Then
+\[
+ \dimH\Bigl\{x\in K:\ \dimH\bigl\{V\in G(m+k,k):\Hm^j(K\cap(x+V))=0\bigr\}>mk-j\Bigr\}\le m+j .
+\]
+\end{theorem}
+
+The number $m+j$ cannot be lowered in either theorem.
+
+\begin{proposition}\label{pr:sharp}
+For all integers $m\ge1$ and $1\le j<k$ there is a compact set $K\subset\R^{m+k}$ with $\dimH K=m+j$ such that, for almost every $V\in G(m+k,k)$,
+\[
+ \Hm^j(K\cap(x+V))=0\qquad\text{for every }x\in K .
+\]
+\end{proposition}
+
+For this set, the set of points in Theorem~\ref{th:direction} is all of $K$ for almost every $V$. The set of points in Theorem~\ref{th:point} is all of $K$, too, since for each $x\in K$ the set of subspaces there has full measure and hence dimension $mk$.
+
+For $j\ge m$ we also bound the dimension of the set of subspaces $V$ for which the set of points in Theorem~\ref{th:direction} has dimension greater than $m+j+\delta$. The bound improves when $\delta$ grows.
+
+\begin{theorem}\label{th:except}
+Let $1\le m\le j<k$ be integers, let $K\subset\R^{m+k}$ be compact, and let $0<\delta<1$. Then
+\[
+ \dimH\bigl\{V\in G(m+k,k):\dimH S^j_V(K)>m+j+\delta\bigr\}\le mk-(j-m)-\gamma,\qquad
+ \gamma=\begin{cases}\dfrac{\delta}{m+j}&\text{if }m\ge2,\\[2ex] \dfrac{\delta^2}{m+j}&\text{if }m=1,\end{cases}
+\]
+where $S^j_V(K)$ is the set of points $x\in K$ with $\Hm^j(K\cap(x+V))=0$. Consequently
+\[
+ \dimH\bigl\{V\in G(m+k,k):\dimH S^j_V(K)>m+j\bigr\}\le mk-(j-m).
+\]
+\end{theorem}
+
+The last bound follows from the first one with $\delta=1/l$, $l=2,3,\dots$, because the set on the left is the union of the corresponding countably many sets. For $j>m$ it is smaller than $mk$ and strengthens Theorem~\ref{th:direction}. For $j=m$ it is trivial. But the first bound with $\delta=1/l$ is smaller than $mk$ for every $l$, so the sets for $\delta=1/l$ have measure zero, and so has their union. This is again the statement of Theorem~\ref{th:direction} for $j=m$.
+
+\subsection{Sections of zero length}
+
+For $j=1$ the two theorems concern sections of zero length, and the bound is the one of Conjecture~\ref{conj:he}. The condition $j\ge m$ means $m=1$, that is, $k=n-1$, and the condition $k\le 2j$ means $k=2$.
+
+\begin{corollary}\label{co:length}
+Let $2\le k<n$ be integers and let $K\subset\R^n$ be compact.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item If $k=2$ or $k=n-1$, then for almost every $V\in G(n,k)$ the points $x\in K$ for which $K\cap(x+V)$ has zero length form a set of Hausdorff dimension at most $n-k+1$.
+\item For every $k$, the points $x\in K$ for which
+\[
+ \dimH\{V\in G(n,k):K\cap(x+V)=\{x\}\}>k(n-k)-1
+\]
+form a set of Hausdorff dimension at most $n-k+1$.
+\end{enumerate}
+\end{corollary}
+
+Part (i) concerns the two values of $k$ for which Conjecture~\ref{conj:he} is known for all compact sets, and gives the same bound for the larger set of points on sections of zero length. Part (ii) holds for every $k$, but it reverses the order in which the point and the subspace are chosen. It does not prove the conjecture: if the points of $S_V(K)$ form a set of dimension greater than $m+1$ for many $V$, these sets may be different for different $V$, and a fixed point need not lie in many of them. For $j<m$ and $k>2j$ we do not know whether the bound of Theorem~\ref{th:direction} holds. For $j=1$ this would imply Conjecture~\ref{conj:he}.
+
+\subsection{The idea of the proofs}\label{sub:idea}
+
+Write $E=V^\perp$ and $p=m+j$. We place a $p$-dimensional subspace $W$ between $E$ and $\R^n$ and split it as $W=E\oplus U$, where $U=W\cap E^\perp$ has dimension $j$. If $x$ has a null section by $x+V$, then the projection of $K$ to $W$ meets the $j$-dimensional plane through the projected point $\Pi_Wx$ parallel to $U$ in a set of zero $j$-dimensional volume (Lemma~\ref{le:flag}). Hence, if we move the projected point by a random vector in a small ball of $U$, it leaves the compact set $\Pi_WK$ with probability one.
+
+For Theorem~\ref{th:direction}, assume that the bound fails for a set of $V$ of positive measure. Then there are measures $\sigma_E$ on the corresponding points, with a common bound $Ct^s$, $s>p$, on balls of radius $t$. For fixed $W$ we average the projections of $\sigma_E$ to $W$ over the subspaces $E\subset W$. The average is a function in $L^2(W)$, and we show with the Fourier transform that the random translations in the subspaces $U$ change this function by an amount that tends to zero with the radius of the balls. This contradicts the previous paragraph, because the translated measures give no mass to $\Pi_WK$. The Fourier estimate needs a bound for the mass of $\sigma_E$ in boxes with side $r$ in the directions of $E$ and side $R\ge r$ in the directions of $V$ (Proposition~\ref{pr:translate}). For $j>m$ and for $k\le2j$ the bound $Ct^s$ on balls suffices. The remaining case, $j=m$ and $k>2m$, also needs a positive power of $r$ for the mass of the projection of $\sigma_E$ to $E$ in balls of radius $r$, and this takes most of Section~\ref{sec:direction}. The proof of Theorem~\ref{th:except} in Section~\ref{sec:except} has the same structure, with a singular measure on the set of subspaces $E$ in place of the invariant one.
+
+For Theorem~\ref{th:point} we take one measure on $K$ and project it to $W$. At a typical projected point $y$ we consider averages of the projected density over small balls in the planes $y+U$. We cover the set of $U$ for which these averages fail to converge to a positive value, and obtain that this set has dimension at most $mj-j$ (Lemma~\ref{le:planes}). A slicing theorem of Hong, Liang, and Shen~\cite[Theorem~3.1]{hls} then passes from subspaces in $W$ to subspaces in $\R^n$.
+
+\subsection{Results used from the literature}\label{sub:lit}
+
+From the preprint~\cite{hls} of Hong, Liang, and Shen we use three things. The first is the slicing theorem for Grassmannians, \cite[Theorem~3.1]{hls}, in the proof of Theorem~\ref{th:point}. The second is the energy estimate \cite[(3.7)]{hls} in its proof, which gives more than the statement of the theorem, in the proof of Theorem~\ref{th:except}. The third is a method: to project a measure first to a subspace of intermediate dimension and to truncate the density there~\cite[Lemmas~2.1 and~4.1 and Section~4]{hls}. We use it in Lemma~\ref{le:zero} and in the proofs of Theorems~\ref{th:point} and~\ref{th:except}. The main theorem of~\cite{hls} assumes a Kakeya maximal estimate. The three parts that we use do not depend on it. Apart from~\cite{hls} we use only standard facts of geometric measure theory and Fourier analysis, for which we refer to~\cite{Mattila}. The proof of Theorem~\ref{th:direction} does not use the slicing theorem.
+
+The visibility problem is related. It concerns the points $x\in K$ for which a half-line from $x$ in a typical direction meets $K$ only at $x$. Orponen and Rutar~\cite{OR} proved the sharp upper bound $3/2$ for the dimension of this set in the plane, and He, Jian, and Liang~\cite{HJL} deduced from it the sharp bound $n-1/2$ in $\R^n$. The proofs in this paper do not use these results.
+
+\section{Flags, test measures, and the sharpness example}\label{sec:setting}
+
+\subsection{Notation}
+
+We keep $n=m+k$, $p=m+j$ and $D=mk$. For a linear subspace $A$ of $\R^n$ let $\Pi_A$ be the orthogonal projection onto $A$, and for $l\le\dim A$ let $G(A,l)$ be the set of $l$-dimensional subspaces of $A$ with its invariant probability measure. The map $V\mapsto V^\perp$ is an isometry from $G(n,k)$ onto $G(n,m)$ and preserves the invariant measure. We therefore describe a subspace $V$ also by $E=V^\perp\in G(n,m)$, and write $dE$, $dW$ for integration over the invariant probability measures.
+
+The notation $X\lesssim Y$ means $X\le CY$ with a constant $C$ that does not depend on the small scales in question, and $X\asymp Y$ means $X\lesssim Y\lesssim X$. All scales $r$, $R$, $t$, $a$ in sums are dyadic, that is, integer powers of $2$. The Fourier transform of a finite measure $\mu$ is $\widehat\mu(\xi)=\int e^{-2\pi i\xi\cdot x}\dd\mu(x)$. A measure $\mu$ has \emph{ball exponent} $s$ if $\mu(B(x,t))\le Ct^s$ for all $x$ and all $t>0$, with a constant $C$. For a map $\Pi$, $\Pi_\#\mu$ is the image measure.
+
+A null section stays null under dilations of $K$, and dilations do not change dimensions. We therefore assume in all proofs of upper bounds that $K$ is contained in the unit ball and has diameter at most $1/2$. We write $S^j_V$ and $Z^j_x$ for the sets in~\eqref{eq:sets}.
+
+\subsection{Flags}
+
+Let $E\in G(n,m)$, let $W\supset E$ be a $p$-dimensional subspace, and put $U=W\cap E^\perp$. Then $W=E\oplus U$ and $\dim U=j$. We choose the pair $(E,W)$ at random in one of two ways:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item first $E$ uniformly in $G(n,m)$, then $U$ uniformly in $G(E^\perp,j)$, and $W=E\oplus U$;
+\item first $W$ uniformly in $G(n,p)$, then $E$ uniformly in $G(W,m)$. Then $U$ is uniform in $G(W,j)$.
+\end{enumerate}
+By rotation invariance, both ways give the same probability measure on the set of pairs $(E,W)$. We pass from one order to the other without further mention.
+
+\begin{lemma}\label{le:flag}
+For every pair $(E,W)$ as above and every $x\in K$,
+\begin{equation}\label{eq:exact}
+ (\Pi_WK-\Pi_Wx)\cap U=\Pi_U\bigl((K-x)\cap E^\perp\bigr).
+\end{equation}
+In particular, if $x\in S^j_{E^\perp}$, then this subset of the $j$-dimensional space $U$ has zero $j$-dimensional volume.
+\end{lemma}
+
+\begin{proof}
+Let $y\in K$. Since $W=E\oplus U$, the vector $\Pi_W(y-x)$ lies in $U$ if and only if $\Pi_E(y-x)=0$, that is, $y-x\in E^\perp$. In this case $\Pi_W(y-x)=\Pi_U(y-x)$. This proves~\eqref{eq:exact}. The last statement follows because $(K-x)\cap E^\perp$ is a translate of $K\cap(x+E^\perp)$, and orthogonal projections do not increase Hausdorff measure.
+\end{proof}
+
+\subsection{Measurability and test measures}\label{sub:select}
+
+The section $K\cap(x+V)$ is compact. Hence it has zero $\Hm^j$-measure if and only if, for each integer $q\ge1$, it is covered by finitely many open balls with rational centers and radii for which the sum of the $j$-th powers of the diameters is less than $1/q$. Fix one such finite family of balls, with union $O$. The pairs $(x,V)\in K\times G(n,k)$ for which the section is not contained in $O$ are the projection of the compact set of triples $(x,V,y)$ with $y\in K\setminus O$ and $y-x\in V$. They form a compact set. Therefore
+\[
+ \{(x,V)\in K\times G(n,k):x\in S^j_V\}
+\]
+is a countable intersection of relatively open sets. In particular all sets $S^j_V$ and $Z^j_x$ are Borel sets, and the condition $K'\subset S^j_V$ is a Borel condition on the pair $(K',V)$, where $K'$ is a compact subset of $K$.
+
+\begin{lemma}\label{le:select}
+Let $\omega$ be a finite Borel measure on $G(n,m)$ and let $b\ge0$. Suppose that $\dimH S^j_{E^\perp}>b$ for all $E$ in a set of positive $\omega$-measure. Then there are $s>b$, which may be taken as close to $b$ as we like, a constant $C$, and an $\omega$-measurable family of measures $\sigma_E$, $E\in G(n,m)$, with the following properties. Each $\sigma_E$ is zero or a probability measure carried by a compact subset of $S^j_{E^\perp}$, we have $\sigma_E(B(x,t))\le Ct^s$ for all $x$, $t$ and $E$, and $\sigma_E\ne0$ for a set of $E$ of positive $\omega$-measure.
+\end{lemma}
+
+\begin{proof}
+By Frostman's lemma, $\dimH S^j_{E^\perp}>b$ holds if and only if there are a rational number $s>b$, an integer $C$, and a probability measure $\sigma$ carried by a compact subset of $S^j_{E^\perp}$ with $\sigma(B(x,t))\le Ct^s$ for all $x$ and $t$. For fixed $s$ and $C$ these conditions define a Borel set of triples consisting of $E$, the compact set and the measure. Its projection to $G(n,m)$ is an analytic set, hence $\omega$-measurable. Countably many of these projections cover the given set of positive measure, so one of them has positive measure. The Jankov--von Neumann theorem gives a measurable selection on it. We set $\sigma_E=0$ for all other $E$. Finally, since $K$ is bounded, a measure with ball exponent $s$ also has every smaller positive ball exponent.
+\end{proof}
+
+We call such a family a family of \emph{test measures}. The same argument shows that sets such as $\{x\in K:\dimH Z^j_x>b\}$ are analytic.
+
+\subsection{Proof of Proposition~\ref{pr:sharp}}
+
+Let $C_0\subset[0,1]$ be a compact set of Lebesgue measure zero with $\dimH C_0=1$. For example, take all numbers $\sum_{i\ge1}\epsilon_i2^{-i}$ with $\epsilon_i\in\{0,1\}$ and $\epsilon_i=0$ whenever $i$ is a square. Put
+\[
+ K=C_0\times[0,1]^{p-1}\times\{0\}^{k-j}\subset\R^{p}\times\R^{k-j}=\R^{n}.
+\]
+Then $K$ is compact. Its dimension is at least $\dimH C_0+p-1=p$ and it lies in $H=\R^p\times\{0\}$, so $\dimH K=p=m+j$.
+
+Outside a proper algebraic subset of $G(n,k)$, which has measure zero, the space $V\cap H$ has dimension $k+p-n=j$ and the first coordinate does not vanish identically on it. Let $V$ be such a subspace and $x\in K$. If $y\in K\cap(x+V)$, then $y-x\in V\cap H$ and $y_1\in C_0$. On the $j$-dimensional affine plane $x+(V\cap H)$ the first coordinate is a nonconstant affine function, so the set of its points with first coordinate in the Lebesgue null set $C_0$ has zero $j$-dimensional measure. Hence $\Hm^j(K\cap(x+V))=0$ for every $x\in K$. \qed
+
+\section{Translating projected points}\label{sec:translate}
+
+In this section $\sigma_E$, $E\in G(n,m)$, is a measurable family of finite positive measures on $K$ whose total masses are bounded by a common constant. A \emph{sample} is a pair $(E,x)$ with respect to the measure
+\[
+ \dd\Gamma(E,x)=\dd\sigma_E(x)\dd E .
+\]
+When we need a space $U$ or $W$, we choose it uniformly under the condition $E\subset W$, as in Section~\ref{sec:setting}. For dyadic $0<r\le R\le1$ put
+\[
+ F_{r,R}(E,x)=\sigma_E\bigl\{z:|\Pi_E(z-x)|\le r,\ |\Pi_{E^\perp}(z-x)|\le R\bigr\}.
+\]
+
+\begin{proposition}\label{pr:translate}
+\textup{(i)} Let $0<\epsilon<1$. Suppose that, with one constant $C$, almost every sample satisfies
+\begin{equation}\label{eq:rect}
+ F_{r,R}(E,x)\le C r^{m-j+\epsilon}R^{2j}\qquad\text{for all dyadic }0<r\le R\le1 .
+\end{equation}
+Then for almost every sample $(E,x)$ and almost every $U$, the proportion of the ball $\{u\in U:|u|\le a\}$ that lies outside $\Pi_U((K-x)\cap E^\perp)$ is $O_{E,x,U}(a^{\epsilon/4})$ as $a\to0$.
+
+\textup{(ii)} Without the assumption~\eqref{eq:rect}, for almost every sample with $x\in S^j_{E^\perp}$ the following holds. For every $\epsilon>0$ there are arbitrarily small dyadic $r$, each with some dyadic $R\in[r,1]$, such that
+\[
+ F_{r,R}(E,x)>r^{m-j+\epsilon}R^{2j}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: two measures on $W$.} For $a>0$ let $\lambda_{U,a}$ be the normalized volume on the ball of radius $a$ about zero in $U$, and let $\lambda_{U,0}$ be the point mass at zero. For $W\in G(n,p)$ put
+\[
+ \nu_{W,a}=\int_{G(W,m)}\bigl((\Pi_W)_\#\sigma_E\bigr)*\lambda_{U,a}\dd E,\qquad U=W\cap E^\perp .
+\]
+For $\xi\in W$ the Fourier transform of $\nu_{W,a}-\nu_{W,0}$ is
+\[
+ \int_{G(W,m)}\widehat{\sigma_E}(\xi)\bigl(\widehat{\lambda_{U,a}}(\xi)-1\bigr)\dd E,
+ \qquad\text{where}\qquad
+ |\widehat{\lambda_{U,a}}(\xi)-1|\lesssim\min(1,a|\Pi_U\xi|).
+\]
+
+\emph{Step 2: angular bins.} Fix $W$ and $\xi\in W$ with $|\xi|\asymp1/r$, $r\le1$. Divide the integral according to $|\Pi_U\xi|\asymp1/R$ with dyadic $r\le R\le1$. The bin $R=1$ also contains all $E$ with $|\Pi_U\xi|\le1$, and at $R=r$ we allow fixed factors. Since $U$ is uniform in $G(W,j)$, the bin has measure $O((r/R)^j)$. By the Cauchy--Schwarz inequality the square of its contribution is at most
+\begin{equation}\label{eq:bin}
+ C\min(1,a/R)^2\,(r/R)^j\int_{\mathrm{bin}}|\widehat{\sigma_E}(\xi)|^2\dd E .
+\end{equation}
+
+\emph{Step 3: the opposite order.} We integrate~\eqref{eq:bin} over $|\xi|\asymp1/r$ in $W$ and over $W$, and change the order of the flag. For fixed $E$ write $\xi=\xi_1+\xi_2$ with $\xi_1\in E$ and $\xi_2\in U$. Averaging the volume of $U$ over $U\in G(E^\perp,j)$ gives the measure $c|\xi_2|^{j-k}\dd\xi_2$ on $E^\perp$. Let first $R<1$. Then the weight is comparable to $R^{k-j}$, and the integral of $|\widehat{\sigma_E}|^2$ is at most
+\begin{equation}\label{eq:boxsum}
+\begin{aligned}
+ &C R^{k-j}\int_{|\xi_1|\lesssim1/r}\int_{|\xi_2|\lesssim1/R}|\widehat{\sigma_E}(\xi_1+\xi_2)|^2\dd\xi_2\dd\xi_1\\
+ &\qquad\lesssim R^{k-j}\,r^{-m}R^{-k}\iint \exp\Bigl(-c\frac{|\Pi_E(x-z)|^2}{r^2}-c\frac{|\Pi_{E^\perp}(x-z)|^2}{R^2}\Bigr)\dd\sigma_E(x)\dd\sigma_E(z).
+\end{aligned}
+\end{equation}
+Here $\xi_2$ runs through $E^\perp$. We have bounded the indicator functions of the two frequency balls by Gaussian functions and inverted the Fourier transform. Cover $K$ by disjoint boxes of diameter at most $r$ in the directions of $E$ and at most $R$ in the directions of $E^\perp$. A box of positive $\sigma_E$-mass contains a point $x'$ at which~\eqref{eq:rect} holds, so its mass is at most $F_{r,R}(E,x')\le Cr^{m-j+\epsilon}R^{2j}$. For fixed $x$, the number of boxes at a given rescaled distance from $x$ grows polynomially with the distance, and the Gaussian decay absorbs it. Thus~\eqref{eq:boxsum} is $O(R^{-j}r^{-m}r^{m-j+\epsilon}R^{2j})$.
+
+For $R=1$ the weight $|\xi_2|^{j-k}$ is not bounded near zero. Here we keep the integral over the bounded region $|\xi_2|\lesssim1$ in $U$, bound only the indicator function in $\xi_1$ by a Gaussian function, expand the square, and estimate the factor $e^{-2\pi i\xi_2\cdot(x-z)}$ by one in absolute value. The result is
+\[
+ \lesssim r^{-m}\iint\exp\Bigl(-c\frac{|\Pi_E(x-z)|^2}{r^2}\Bigr)\dd\sigma_E(x)\dd\sigma_E(z)\lesssim r^{-m}r^{m-j+\epsilon},
+\]
+as before, because $K$ has diameter at most $1/2$ and the second condition in the definition of $F_{r,1}$ always holds on $K$.
+
+In both cases the total contribution of one bin, that is, the integral of~\eqref{eq:bin} over $\xi$ and $W$, is at most
+\[
+ C\min(1,a/R)^2\,(r/R)^jR^{-j}r^{-m}r^{m-j+\epsilon}R^{2j}=C\min(1,a/R)^2\,r^\epsilon .
+\]
+For $\nu_{W,0}$ alone the same bound holds without the factor $\min(1,a/R)^2$. The frequencies $|\xi|\le1$ contribute $O(a^2)$ for the difference and $O(1)$ for $\nu_{W,0}$.
+
+\emph{Step 4: convergence in $L^2$.} For each $r$ there are at most $1+|\log_2r|$ values of $R$, and $\min(1,a/R)\le\min(1,a/r)$. We add the $L^2$ norms of the bins over $R$, square, and add over $r$. By Plancherel's theorem $\nu_{W,a}$ and $\nu_{W,0}$ have densities $g_{W,a}$, $g_{W,0}$ in $L^2(W)$ for almost every $W$, and for $0<a\le1/2$
+\begin{equation}\label{eq:l2}
+ \int\|g_{W,a}-g_{W,0}\|_2^2\dd W\lesssim a^2+\sum_{r\le1}(1+|\log r|)^2\min(1,a/r)^2r^\epsilon\lesssim_\epsilon a^\epsilon(1+|\log a|)^2 .
+\end{equation}
+
+\emph{Step 5: the missing proportion.} Let $M_a(E,x,U)$ be the proportion of the ball $\{u\in U:|u|\le a\}$ outside $\Pi_U((K-x)\cap E^\perp)$. By~\eqref{eq:exact} this is the $\lambda_{U,a}$-measure of the set of $u$ with $\Pi_Wx+u\notin\Pi_WK$. Hence the integral of $M_a$ over the samples and over $U$ is the integral over $W$ of $\nu_{W,a}(W\setminus\Pi_WK)$. The measure $\nu_{W,0}$ is carried by $\Pi_WK$, and all measures live in a common bounded set. By the Cauchy--Schwarz inequality and~\eqref{eq:l2},
+\[
+ \iint M_a\dd U\dd\Gamma=\int\int_{W\setminus\Pi_WK}(g_{W,a}-g_{W,0})\dd y\dd W\lesssim a^{\epsilon/2}(1+|\log a|).
+\]
+By Markov's inequality, $M_a>a^{\epsilon/4}$ holds only on a set of measure $O(a^{\epsilon/4}(1+|\log a|))$. These numbers have a finite sum over dyadic $a$. So for almost every sample and almost every $U$ we have $M_a\le a^{\epsilon/4}$ for all sufficiently small dyadic $a$. For $a/2\le a'\le a$ the missing volume at radius $a'$ is at most the missing volume at radius $a$, so $M_{a'}\le2^jM_a$. This proves (i).
+
+\emph{Step 6: proof of (ii).} If $x\in S^j_{E^\perp}$, then $M_a(E,x,U)=1$ for every $a>0$ and every $U$ by Lemma~\ref{le:flag}. Suppose that (ii) fails on a set of samples of positive measure. For each of these samples there are $\epsilon>0$ and $r_0>0$ with $F_{r,R}(E,x)\le r^{m-j+\epsilon}R^{2j}$ for all dyadic $r\le r_0$ and $r\le R\le1$. This remains true when $\epsilon$ or $r_0$ is decreased. So there are one rational $\epsilon\in(0,1)$, one $r_0$, and a set $A$ of samples of positive measure on which the inequality holds with these two numbers. Let $\sigma'_E$ be the restriction of $\sigma_E$ to $\{x:(E,x)\in A\}$. The masses of boxes for $\sigma'_E$ are not larger than those for $\sigma_E$. There are finitely many pairs $(r,R)$ with $r>r_0$, and a larger constant $C$ takes care of them. Thus the family $\sigma'_E$ satisfies~\eqref{eq:rect}, and by (i) we have $M_a\to0$ for almost every one of its samples. This contradicts $M_a=1$.
+\end{proof}
+
+\begin{remark}\label{re:borderline}
+We do not use the following observation in this paper. For the contradiction in Step~6 a weaker bound suffices. The factor $r^\epsilon$ in~\eqref{eq:rect} may be replaced by fixed numbers $c(r,R)\ge0$ with
+\[
+ \sum_{r\le1}\Bigl(\sum_{r\le R\le1}\sqrt{c(r,R)}\Bigr)^2<\infty .
+\]
+Indeed, every term in the sum corresponding to~\eqref{eq:l2} tends to zero as $a\to0$, and dominated convergence gives $\int\|g_{W,a}-g_{W,0}\|_2^2\dd W\to0$, without a rate. If the bound is known only for $r\le r_0$, one also changes the finitely many numbers $c(r,R)$ with $r>r_0$. For example, $c(r,R)=(1+|\log r|)^{-3-\beta}$ is admissible for every $\beta>0$.
+\end{remark}
+
+\section{The subspace is fixed first: proof of Theorem~\ref{th:direction}}\label{sec:direction}
+
+Suppose that Theorem~\ref{th:direction} fails for $K$. By Lemma~\ref{le:select}, applied with the invariant measure and $b=p=m+j$, there is a family of test measures $\sigma_E$ with a common ball exponent $s$, where
+\[
+ p<s<p+1 .
+\]
+We show that the family contradicts Proposition~\ref{pr:translate}(ii).
+
+\subsection{The cases \texorpdfstring{$j>m$}{j>m} and \texorpdfstring{$k\le2j$}{k<=2j}}
+
+Let $j>m$. The box in the definition of $F_{r,R}$ lies in a ball of radius $2R$, so $F_{r,R}\lesssim R^s$ and
+\[
+ \frac{F_{r,R}(E,x)}{r^{m-j}R^{2j}}\lesssim r^{j-m}R^{s-2j}\le r^{\min(j-m,\,s-m-j)} .
+\]
+For the last step use $R\le1$ if $s\ge2j$, and $R\ge r$ if $s<2j$. Both numbers in the minimum are positive, and we have a contradiction to Proposition~\ref{pr:translate}(ii).
+
+Let $k\le2j$. The box is covered by $O((R/r)^k)$ balls of radius $r$, so $F_{r,R}\lesssim R^kr^{s-k}$ and
+\[
+ \frac{F_{r,R}(E,x)}{r^{m-j}R^{2j}}\lesssim\Bigl(\frac rR\Bigr)^{2j-k}r^{s-m-j}\le r^{s-m-j},
+\]
+with the same contradiction. It remains to treat $j=m$. This takes the rest of the section.
+
+\subsection{The case \texorpdfstring{$j=m$}{j=m}: projections of a fixed measure}
+
+Let $j=m<k$, so $p=2m$ and $2m<s<2m+1$. When $R$ is much larger than $r$, the ball bound alone is not sufficient, and we need a bound for the projection of $\sigma_E$ to $E$. We first consider the projections of one fixed measure.
+
+\begin{lemma}\label{le:zero}
+Let $k>m$ and $2m<s<2m+1$, and let $\mu$ be a finite positive measure on $K$ with ball exponent $s$. For almost every $E\in G(n,m)$ the measure $(\Pi_E)_\#\mu$ has a continuous density on $E$, and this density vanishes at every point of $\Pi_E(S^m_{E^\perp})$.
+\end{lemma}
+
+\begin{proof}
+We use the method of Hong, Liang, and Shen~\cite[Section~4]{hls}: we project first to a subspace of intermediate dimension and truncate the density there. Let $W$ be uniform in $G(n,2m)$ and $E$ uniform in $G(W,m)$.
+
+\emph{(a) The density on $W$.} Integration in polar coordinates gives, for $t\le1$,
+\begin{equation}\label{eq:energy}
+ \int\int_{\xi\in W,\,|\xi|\asymp1/t}|\widehat\mu(\xi)|^2\dd\xi\dd W
+ \lesssim t^{n-2m}\int_{|\xi|\lesssim1/t}|\widehat\mu(\xi)|^2\dd\xi\lesssim t^{s-2m}.
+\end{equation}
+For the second inequality bound the indicator function of the ball by a Gaussian function, invert the Fourier transform, and use the ball exponent of $\mu$. Since $s>2m$, the right side has a finite sum over dyadic $t\le1$. So $(\Pi_W)_\#\mu$ has a density $g_W\in L^2(W)$ for almost every $W$, and $\int\|g_W\|_2^2\dd W<\infty$.
+
+\emph{(b) Truncation.} For $M\ge1$ let $h_{W,M}=\min(g_W,M)$. We claim that
+\begin{equation}\label{eq:cap}
+ \int\int_{\xi\in W,\,|\xi|\asymp1/t}|\widehat{h_{W,M}}(\xi)|^2\dd\xi\dd W\lesssim t^{s-2m}
+\end{equation}
+with a constant that does not depend on $M$. By Plancherel's theorem the inner integral is at most a constant times the average of $\|h_{W,M}(\cdot+y)-h_{W,M}\|_2^2$ over $|y|\le t$. The truncation does not increase differences, so we may replace $h_{W,M}$ by $g_W$ in this average. By Plancherel's theorem again and~\eqref{eq:energy}, the resulting mean is at most a constant times
+\[
+ t^2+\sum_{u\le1}\min(1,t/u)^2u^{s-2m}\lesssim t^{s-2m},
+\]
+since $0<s-2m<1$. The term $t^2$ comes from the frequencies $|\xi|\le1$.
+
+\emph{(c) Projection to $E$.} Let $h$ be one of the functions $g_W$, $h_{W,M}$. The Fourier transform of its projection to $E$ is the restriction of $\widehat h$ to $E$. Averaging over $E\in G(W,m)$ gives the weight $c|\xi|^{-m}$ on $W$, so by~\eqref{eq:energy} and~\eqref{eq:cap}
+\[
+ \iint\int_{\xi\in E,\,|\xi|\asymp1/t}|\widehat h(\xi)|^2\dd\xi\dd E\dd W\lesssim t^m\,t^{s-2m}.
+\]
+By the Cauchy--Schwarz inequality in $\xi$, the part of the projected density with frequencies $|\xi|\asymp1/t$ has expected supremum at most
+\begin{equation}\label{eq:sup}
+ C\,t^{-m/2}\,t^{(s-m)/2}=C\,t^{(s-2m)/2}.
+\end{equation}
+Here and below we decompose the frequency space with smooth radial functions into a low ball and dyadic annuli. The numbers~\eqref{eq:sup} have a finite sum over $t$. So for almost every pair $(E,W)$ the decomposition converges uniformly, and the projections of $g_W$ and of $h_{W,M}$, for each integer $M\ge1$, have continuous densities on $E$.
+
+\emph{(d) The truncated density vanishes.} Fix an integer $M$ and a pair $(E,W)$ as in (c), and let $f$ be the continuous density of the projection of $h_{W,M}$ to $E$. Let $x\in S^m_{E^\perp}$ and $y=\Pi_Ex$. For $a\ge0$ let
+\[
+ T_a=\Pi_U\{w\in\Pi_WK:|\Pi_Ew-y|\le a\}\subset U .
+\]
+These compact sets decrease to $T_0$ as $a\to0$, and $T_0$ is a translate of $(\Pi_WK-\Pi_Wx)\cap U$, which has zero $m$-dimensional volume by Lemma~\ref{le:flag}. Hence the volume of $T_a$ tends to zero. Since $h_{W,M}\le M$ and $h_{W,M}=0$ almost everywhere outside $\Pi_WK$, the average of $f$ over the ball of radius $a$ about $y$ in $E$ is at most $M$ times the volume of $T_a$. By continuity $f(y)=0$. This holds for all $x\in S^m_{E^\perp}$ at the same time.
+
+\emph{(e) Removing the truncation.} We have
+\[
+ \int(g_W-h_{W,M})\dd y\le\frac1M\int g_W^2\dd y ,
+\]
+so the expected mass that the truncation removes is $O(1/M)$. In each fixed frequency band the supremum is bounded by a constant, which depends on the band, times the mass. Hence for any finite number of bands the expected supremum of the difference of the projections of $g_W$ and $h_{W,M}$ tends to zero as $M\to\infty$. By~\eqref{eq:sup} the remaining bands have a small expected sum, uniformly in $M$. So along a subsequence of integers $M$ the continuous densities of the projections of $h_{W,M}$ converge to the one of $g_W$, uniformly on $E$, for almost every pair $(E,W)$. By (d) the limit vanishes on $\Pi_E(S^m_{E^\perp})$. The projection of $g_W$ to $E$ is $(\Pi_E)_\#\mu$ and does not depend on $W$. This proves the lemma.
+\end{proof}
+
+The lemma concerns a measure $\mu$ that is fixed before $E$ is chosen. We apply it to averages of the test measures over $E$, and not to the measures $\sigma_E$ themselves.
+
+\subsection{Comparison of three masses}\label{sub:masses}
+
+Let $\mu=\int\sigma_E\dd E$ and $\nu_E=(\Pi_E)_\#\sigma_E$. Fix the half-open dyadic cubes in $\R^n$. For each $E$ fix an orthonormal basis of $E$ that depends measurably on $E$, and use the half-open dyadic cubes in the corresponding coordinates of $E$. For a sample $(E,x)$ and dyadic $t\le1$ let
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item $q_t$ be the $\mu$-mass of the cube of side $t$ in $\R^n$ that contains $x$;
+\item $f_t$ be the $\sigma_E$-mass of the same cube;
+\item $p_t$ be the $\nu_E$-mass of the cube of side $t$ in $E$ that contains $\Pi_Ex$.
+\end{enumerate}
+For almost every sample all these numbers are positive. By the ball exponent $s$ we have $q_t\lesssim t^s$ and $f_t\lesssim t^s$. We claim that, for almost every sample,
+\begin{equation}\label{eq:product}
+ J:=\liminf_{t\to0}\frac{\log(q_tp_t)}{\log t}\ \ge\ \min(2s,\,s+m+2).
+\end{equation}
+
+The bound for $q_t$ gives $J\ge s>2m$ at the start. We show that
+\begin{equation}\label{eq:improve}
+ J\ge s+\min\bigl(J/2,\,m+2\bigr)
+\end{equation}
+for almost every sample. This implies~\eqref{eq:product}: if $J/2\le m+2$, then~\eqref{eq:improve} gives $J\ge2s$, and otherwise $J\ge s+m+2$.
+
+Fix a rational number $b$ with $2m<b<2m+4$ and a dyadic $t_0$, and let $A$ be the set of samples with $q_tp_t\le t^b$ for all dyadic $t\le t_0$. The set $\{J>b\}$ is contained in the union of these sets $A$ over $t_0$. We show that $J\ge s+b/2$ almost everywhere on $A$. This proves~\eqref{eq:improve}.
+
+\paragraph{Records.} Fix a small $\eta>0$ and an integer $L$ with $L(s/2-m)>3$. Let $r$ be a small dyadic number. To a sample in $A$ we attach the two lists
+\[
+ (q_t)_{r^L\le t\le t_0},\qquad (p_t)_{r^L\le t\le t_0}.
+\]
+We omit the samples for which $q_{r^L}$ or $p_{r^L}$ is less than $r^{(n+m)L+2}$. There are $O(r^{-nL})$ cubes of side $r^L$ in $\R^n$ that meet $K$, and $O(r^{-mL})$ cubes in each $E$ that meet $\Pi_EK$. So the omitted samples have measure $O(r^2)$. We round the numbers in the lists up to integer powers of $r^\eta$. A \emph{record} is a possible pair of rounded lists. Both lists are monotone in $t$, and each takes a number of different rounded values that is bounded in terms of $n$, $m$, $L$ and $\eta$. So the number of records is at most a fixed power of $1+|\log r|$.
+
+Fix one record. Let $\bar q_t$ and $\bar p_t$ be its rounded values, and let $w$ be the $\Gamma$-measure of the set of samples in $A$ with this record. Let $\sigma'_E$ be the restriction of $\sigma_E$ to the points $x$ for which $(E,x)$ is in this set, and put
+\[
+ \mu'=\int\sigma'_E\dd E,\qquad \nu'_E=(\Pi_E)_\#\sigma'_E .
+\]
+Then $\mu'$ has mass $w$, and so has the family $\nu'_E$ after integration over $E$. A cube of side $t$ of positive $\mu'$-mass contains a point $x$ of a sample with this record. So its $\mu$-mass is at most $\bar q_t$. Therefore, for $r^L\le t\le t_0$, balls of radius $t$ have $\mu'$-mass $O(\bar q_t)$, and in the same way $\nu'_E$-mass $O(\bar p_t)$ for almost every $E$. One sample with this record gives
+\begin{equation}\label{eq:QP}
+ \bar q_t\,\bar p_t\le r^{-2\eta}q_tp_t\le r^{-2\eta}t^b\qquad(r^L\le t\le t_0).
+\end{equation}
+
+\paragraph{Upper bound for a pairing.} Let $\varphi$ be a smooth, even, nonnegative function with compact support on $\R^m$, with integral one and $\varphi\ge c>0$ on the ball of radius $10\sqrt n$. Put $\varphi_r(y)=r^{-m}\varphi(y/r)$ and
+\[
+ I_r=\iint\bigl(\varphi_r*(\Pi_E)_\#\mu'\bigr)(y)\dd\nu'_E(y)\dd E .
+\]
+The measure $\mu'$ is fixed before $E$ is chosen, and $\mu'\le\mu$, so $\mu'$ has ball exponent $s$. By Lemma~\ref{le:zero}, for almost every $E$ the measure $(\Pi_E)_\#\mu'$ has a continuous density $G_E$ that vanishes on $\Pi_E(S^m_{E^\perp})$ and hence $\nu'_E$-almost everywhere. There are only countably many records for all dyadic $r$, so this holds for all of them at the same time. By (c) in the proof of Lemma~\ref{le:zero}, the smooth low-frequency parts of $G_E$ converge to $G_E$ uniformly on $E$. So we may subtract $\int G_E\dd\nu'_E=0$ and compute $I_r$ band by band:
+\[
+ I_r=\int\int(\varphi_r*G_E-G_E)\dd\nu'_E\dd E
+ =\sum_{\text{bands}}\ \int\int_E\bigl(\widehat\varphi(r\xi)-1\bigr)\,\widehat{\mu'}(\xi)\,\overline{\widehat{\nu'_E}(\xi)}\,\psi_{\text{band}}(\xi)\dd\xi\dd E ,
+\]
+where the functions $\psi_{\text{band}}$ are the smooth decomposition of frequency space from the proof of Lemma~\ref{le:zero}. Since $\varphi$ is even, $|\widehat\varphi(r\xi)-1|\lesssim\min(1,r^2|\xi|^2)$. We estimate the bands.
+
+For $r^L\le t\le t_0$ we have, by integration in polar coordinates for the first bound and Gaussian functions for both,
+\begin{equation}\label{eq:squares}
+\begin{aligned}
+ \int\int_{\xi\in E,\,|\xi|\asymp1/t}|\widehat{\mu'}(\xi)|^2\dd\xi\dd E&\lesssim t^{n-m}\,t^{-n}\,w\,\bar q_t=w\,t^{-m}\,\bar q_t ,\\
+ \int\int_{\xi\in E,\,|\xi|\asymp1/t}|\widehat{\nu'_E}(\xi)|^2\dd\xi\dd E&\lesssim w\,t^{-m}\,\bar p_t .
+\end{aligned}
+\end{equation}
+By the Cauchy--Schwarz inequality and~\eqref{eq:QP}, the band $|\xi|\asymp1/t$ contributes at most
+\[
+ C\,w\,r^{-\eta}\min\bigl(1,(r/t)^2\bigr)\,t^{b/2-m}.
+\]
+Since $0<b/2-m<2$, the sum over $t$ is $O(w\,r^{b/2-m-\eta})$. The frequencies $|\xi|\lesssim1/t_0$ contribute $O(w\,r^2)$, with a constant that depends on $t_0$. For $t<r^L$ we use $\mu'(B(x,t))\lesssim t^s$ and the bounded total mass of $\nu'_E$ in place of $\bar q_t$ and $\bar p_t$. These bands contribute at most $C\,w\,t^{s/2-m}$, and their sum is $O(w\,r^3)$ by the choice of $L$. All sums converge absolutely. Together,
+\begin{equation}\label{eq:Ir}
+ I_r\lesssim w\,r^{b/2-m-\eta}.
+\end{equation}
+
+\paragraph{Lower bound for the pairing.} For a sample $(E,x)$ let $q'_r$ be the $\mu'$-mass of the cube of side $r$ that contains $x$, and $p'_r$ the $\nu'_E$-mass of the cube of side $r$ that contains $\Pi_Ex$. We claim that
+\begin{equation}\label{eq:positive}
+ \int\int\frac{q'_r\,p'_r}{f_r}\dd\sigma'_E\dd E\lesssim r^m I_r .
+\end{equation}
+For fixed $E$ the inner integral is the sum, over the cubes $Q$ of side $r$ in $\R^n$ and $P$ of side $r$ in $E$, of
+\[
+ \mu'(Q)\,\nu'_E(P)\,\frac{\sigma'_E(Q\cap\Pi_E^{-1}P)}{\sigma_E(Q)} .
+\]
+Cubes with $\sigma_E(Q)=0$ are omitted. The quotient is at most one, and it is zero unless $\Pi_EQ$ meets $P$. If $\Pi_EQ$ meets $P$, then $|\Pi_Ex'-y|\le10\sqrt n\,r$ for all $x'\in Q$ and $y\in P$, and so $\varphi_r(\Pi_Ex'-y)\ge cr^{-m}$ on all of $Q\times P$. The products $Q\times P$ are disjoint. Hence the sum is at most $Cr^m\iint\varphi_r(\Pi_Ex'-y)\dd\mu'(x')\dd\nu'_E(y)$, and integration over $E$ gives~\eqref{eq:positive}.
+
+\paragraph{Return to the full masses.} In~\eqref{eq:positive} the denominator $f_r$ is the full mass, but the two factors in the numerator are restricted to the record. We compare them with $q_r$ and $p_r$ one after the other. The set of samples with this record for which $q'_r<r^\eta q_r$ has measure
+\[
+ \sum_{Q:\,\mu'(Q)<r^\eta\mu(Q)}\mu'(Q)\le r^\eta\sum_Q\mu(Q)\lesssim r^\eta .
+\]
+For fixed $E$, the set of $x$ with $p'_r<r^\eta p_r$ has $\sigma'_E$-measure
+\[
+ \sum_{P:\,\nu'_E(P)<r^\eta\nu_E(P)}\nu'_E(P)\le r^\eta\sum_P\nu_E(P)\lesssim r^\eta .
+\]
+We omit these samples. The total measure omitted in all records is at most $r^\eta$ times a power of $1+|\log r|$. For the remaining samples $q'_rp'_r\ge r^{2\eta}q_rp_r$. By~\eqref{eq:positive}, \eqref{eq:Ir} and Markov's inequality, the remaining samples with this record for which $q_rp_r/f_r>r^{b/2-5\eta}$ have measure at most
+\[
+ r^{-b/2+5\eta}\,r^{-2\eta}\,C\,r^m\,w\,r^{b/2-m-\eta}=C\,w\,r^{2\eta}.
+\]
+The sum of $w$ over all records is bounded. So for each small dyadic $r$ the inequality
+\[
+ q_rp_r\le r^{b/2-5\eta}f_r
+\]
+holds on $A$ outside a set of samples whose measure is at most $Cr^{\eta}$ times a power of $1+|\log r|$. These numbers have a finite sum over $r$. Hence for almost every sample in $A$ the inequality holds for all sufficiently small dyadic $r$. Since $f_r\lesssim r^s$, we get $J\ge s+b/2-5\eta$. As $\eta>0$ was arbitrary, $J\ge s+b/2$ almost everywhere on $A$. This proves~\eqref{eq:improve} and~\eqref{eq:product}.
+
+\subsection{End of the proof for \texorpdfstring{$k\le2m+1$}{k<=2m+1}}\label{sub:end}
+
+Let $j=m<k\le2m+1$. We have $2s>4m\ge3m+1$ and $s+m+2>3m+2$, so the right side of~\eqref{eq:product} is greater than $3m+1\ge n$. On the other hand, $K$ meets $O(r^{-n})$ cubes of side $r$, so for every $\epsilon'>0$ the points with $q_r<r^{n+\epsilon'}$ have $\mu$-measure $O(r^{\epsilon'})$. Hence $\limsup_{r\to0}\log q_r/\log r\le n$ for almost every sample. By~\eqref{eq:product},
+\[
+ \liminf_{r\to0}\frac{\log p_r}{\log r}\ge\min(2s,s+m+2)-n>0
+\]
+for almost every sample. So there are $\tau>0$, $r_0>0$ and a set of samples of positive measure with $p_r\le r^\tau$ for all dyadic $r\le r_0$. Let $\sigma'_E$ now be the restriction of $\sigma_E$ to this set of samples. Every cube in $E$ of positive $(\Pi_E)_\#\sigma'_E$-mass contains the projection of such a sample, so the measures $(\Pi_E)_\#\sigma'_E$ have the common ball exponent $\tau$. The box in the definition of $F_{r,R}$ projects to a ball of radius $r$ in $E$. For the family $\sigma'_E$ we therefore get
+\[
+ F_{r,R}\lesssim\min(R^s,r^\tau)\le(R^s)^{2m/s}(r^\tau)^{1-2m/s}=R^{2m}\,r^{\tau(1-2m/s)} .
+\]
+We may decrease $\tau$ so that $\tau(1-2m/s)<1$. For $j=m$ this contradicts Proposition~\ref{pr:translate}(ii), applied to the family $\sigma'_E$. This proves Theorem~\ref{th:direction} for $j=m$ and $k\le2m+1$.
+
+\subsection{Reduction of larger \texorpdfstring{$k$}{k}}\label{sub:larger}
+
+Let $j=m$ and $k>2m+1$, and suppose that the theorem fails. By Lemma~\ref{le:select} there are test measures $\sigma_V$ (we index them by $V=E^\perp$ here) with ball exponent $s_1$, $2m<s_1<2m+1$, carried by compact sets $C_V\subset S^m_V$. They are nonzero for a set of $V$ of positive measure. Choose $L_0$ uniformly in $G(V,k-2m-1)$, let $\Pi=\Pi_{L_0^\perp}$, and put $V'=V\cap L_0^\perp$. So $V'$ is uniform in $G(V,2m+1)$.
+
+Let $z\ne0$ and $t>0$. Then
+\begin{equation}\label{eq:smallball}
+ \operatorname{Prob}\{|\Pi z|\le t\}\lesssim\min\bigl(1,(t/|z|)^{2m+1}\bigr).
+\end{equation}
+Indeed, $|\Pi z|^2=|\Pi_{V^\perp}z|^2+|\Pi_{V'}\Pi_Vz|^2$. If $t<|z|/2$ and $|\Pi z|\le t$, then the component of $z$ orthogonal to $V$ has length at most $|z|/2$, so $|\Pi_Vz|\ge|z|/2$, and the projection of this vector to the uniform $(2m+1)$-dimensional subspace $V'$ of $V$ has length at most $t$. Let $2m<s<s_1$. By~\eqref{eq:smallball} the expectation of $|\Pi z|^{-s}$ is $O(|z|^{-s})$. The measure $\sigma_V$ has finite $s$-energy because $s<s_1$. So $\Pi_\#\sigma_V$ has finite $s$-energy almost surely, and $\dimH\Pi C_V\ge s$ whenever $\sigma_V\ne0$.
+
+Since $L_0\subset V$, for every $x\in K$
+\[
+ \Pi K\cap(\Pi x+V')=\Pi\bigl(K\cap(x+V)\bigr).
+\]
+So $\Pi x$ has a null section in $\Pi K$ by $\Pi x+V'$ whenever $x\in C_V$. Now choose in the opposite order: $L_0$ is uniform in $G(n,k-2m-1)$, and for given $L_0$ the subspace $V'$ is uniform in $G(L_0^\perp,2m+1)$. For a set of $L_0$ of positive measure, the fixed compact set $\Pi K$ in the $(m+2m+1)$-dimensional space $L_0^\perp$ has $\dimH S^m_{V'}(\Pi K)>2m$ for a set of $V'$ of positive measure. The set of pairs $(L_0,V')$ with this property is measurable, because the existence of a compact subset with a rational ball exponent greater than $2m$ is an analytic condition as in Lemma~\ref{le:select}. This contradicts the case $k=2m+1$. The proof of Theorem~\ref{th:direction} is complete. \qed
+
+\section{Exceptional subspaces: proof of Theorem~\ref{th:except}}\label{sec:except}
+
+Let $1\le m\le j<k$, $p=m+j$, $0<\delta<1$ and $s=p+\delta$, and let $\gamma$ be as in Theorem~\ref{th:except}. Suppose that
+\[
+ \dimH\{V\in G(n,k):\dimH S^j_V>s\}>D-\theta,\qquad\theta=j-m+\alpha,
+\]
+for some $\alpha$ with $0<\alpha<\gamma$. We derive a contradiction. Note that $\alpha<\gamma\le\delta/p<\delta<1$ and $0<\theta<j$.
+
+As in Lemma~\ref{le:select}, the set of $V$ is contained in the union of countably many analytic sets, one for each rational $s_1$ with $s<s_1<p+1$ and each integer $C$, on which there are compact subsets of $S^j_V$ that carry probability measures with constant $C$ and ball exponent $s_1$. One of the analytic sets has dimension greater than $D-\theta$, and it contains a compact set of dimension greater than $D-\theta$. By Frostman's lemma there is a probability measure $\omega$ on $G(n,m)$, carried by the corresponding set of $E=V^\perp$, with a ball exponent greater than $D-\theta$. We choose test measures $\sigma_E$ with ball exponent $s_1$ for $\omega$-almost every $E$ as in Lemma~\ref{le:select}. In this section samples $(E,x)$ are taken with respect to
+\[
+ \dd\Gamma(E,x)=\dd\sigma_E(x)\dd\omega(E).
+\]
+
+\subsection{The two orders for a singular measure}\label{sub:slices}
+
+Let $1\le q<k$. Given $E$, let $\pi_E$ be the uniform probability measure on the set of $(m+q)$-dimensional subspaces $W\supset E$. The \emph{lifted measure} of $\omega$ is
+\[
+ \dd\Lambda(E,W)=\dd\pi_E(W)\dd\omega(E).
+\]
+
+\begin{lemma}\label{le:slice}
+Let $0<\theta<q<k$ and suppose that $\omega$ has finite energy of order $D-\theta$. Up to a set of $\Lambda$-measure zero, $\Lambda$ is the sum of countably many restrictions $\Lambda_i$ of $\Lambda$ to disjoint sets, such that each of them has the form
+\begin{equation}\label{eq:slice}
+ \dd\Lambda_i(E,W)=\dd\omega_{W}(E)\dd W,\qquad \omega_{W}(B(E,u))\le C_iu^{mq-\theta}\quad(u>0),
+\end{equation}
+where $dW$ is the invariant probability measure on $G(n,m+q)$, and $\omega_W=\omega_{W,i}$ is a finite measure on $G(W,m)$ that depends measurably on $W$. The measures $\omega_W$ are not normalized.
+\end{lemma}
+
+\begin{proof}
+We use the coordinates and the energy estimate in the proof of~\cite[Theorem~3.1]{hls}. The parameters $l$, $m$, $\rho$ there are our $m$, $m+q$, $\theta$. Write $\R^n=\R^m\times\R^q\times\R^{k-q}$. After a rotation, the pairs $(E,W)$ in an open set have the form
+\[
+ E=\{(x,Xx,Yx):x\in\R^m\},\qquad W=\{(x,z,Bx+Cz):x\in\R^m,\ z\in\R^q\},
+\]
+with matrices $X,Y,B,C$, and $E\subset W$ holds if and only if $Y=B+CX$~\cite[(3.6)]{hls}. By compactness, finitely many such charts, with bounded matrices, cover the set of all pairs, and we divide this set into disjoint Borel pieces, each inside one chart. The chart changes distances, and so energies, by bounded factors only. For given $E$, the quotient $\R^n/E$ has the coordinates $(z-Xx,\,y-Yx)$, and in these coordinates $W/E$ is the graph of $C$. So in a chart the measure $\pi_E$ has a bounded density with respect to $dC$.
+
+Consider first the product of $\omega$, restricted to a chart, with $dC$. For almost every $C$, the energy estimate~\cite[(3.7)]{hls} says that the image of $\omega$ under $(X,Y)\mapsto B=Y-CX$ is absolutely continuous, and that the conditional measures over $dB$, as measures in the variable $X\in\R^{mq}$, have finite energy of order $mq-\theta$ for almost every $B$. In its proof only the finite energy of $\omega$ of order $D-\theta$ and $0<\theta<q$ are used. By the uniqueness of conditional measures, we may choose the conditional measures jointly measurable in $(C,B)$. We multiply them by the bounded density of $\pi_E$, and we replace $dC\dd B$ by the invariant measure $dW$, which has a smooth positive density in the chart. Thus $\Lambda$ has the form $d\widetilde\omega_W(E)\dd W$, where $\widetilde\omega_W$ has finite energy of order $mq-\theta$ for almost every $W$. The potential of order $mq-\theta$ of $\widetilde\omega_W$ is then finite at $\widetilde\omega_W$-almost every point. Restrict $\widetilde\omega_W$ to the points at which this potential lies in $[i,i+1)$, for each integer $i\ge0$. A ball of radius $u$ of positive mass for the restricted measure contains one of these points $E'$ and lies in $B(E',2u)$, so the bound for the potential at $E'$ gives the inequality in~\eqref{eq:slice}.
+\end{proof}
+
+Each $\Lambda_i$ is a restriction of $\Lambda$. So in the opposite order, for fixed $E$, the measure $\Lambda_i$ is dominated by $d\pi_E(W)\dd\omega(E)$. We use this below in integrals of nonnegative functions.
+
+\subsection{Reduction to \texorpdfstring{$k\le p+1$}{k<=p+1}}
+
+Suppose that $k>p+1$. The ball exponent of $\omega$ is greater than $D-\theta$, so there is $\theta'$ with $0<\theta'<\theta$ such that $\omega$ has finite energy of order $D-\theta'$. We apply Lemma~\ref{le:slice} with $q=p+1$ and with $\theta'$ in place of $\theta$. Given $E$, the subspace $W^\perp$ is a uniform $(k-p-1)$-dimensional subspace of $V=E^\perp$. We project along $W^\perp$, that is, with $\Pi_W$. As in Section~\ref{sub:larger}, the probability of $|\Pi_Wz|\le t$ is $O(\min(1,(t/|z|)^{p+1}))$, and $s<s_1<p+1$. So $(\Pi_W)_\#\sigma_E$ almost surely has finite $s$-energy, and it is carried by points of $\Pi_WK$ whose sections in $W$ by translates of $V\cap W$ are null.
+
+Take a piece $\Lambda_i$ for which the integral of the masses of $\sigma_E$ is positive, and then fix a $W$ for which this is still so for the measure $\omega_W$ and for which the properties just stated hold for $\omega_W$-almost every $E$. Restrict the measures $(\Pi_W)_\#\sigma_E$ to the points at which their potential of order $s$ is at most a constant $C$. If $C$ is large, the integrated mass remains positive. The restricted measures have a common bound for balls with exponent $s$. We now replace $\R^n$ by $W$, $K$ by $\Pi_WK$, $k$ by $p+1$, $D$ by $m(p+1)$, $\omega$ by $\omega_W$ and $\sigma_E$ by the restricted measures. The new $\omega$ has ball exponent $m(p+1)-\theta'$, which is greater than the new number $D-\theta$.
+
+Therefore we may assume for the rest of the proof that
+\begin{equation}\label{eq:small}
+ n\le m+p+1,
+\end{equation}
+that $\omega$ is a finite measure with a ball exponent greater than $D-\theta$, and that the test measures $\sigma_E$ have ball exponent $s$, bounded masses, and positive integrated mass $\int\|\sigma_E\|\dd\omega(E)$. If $k\le p+1$ from the beginning, this holds without a projection, because $s<s_1$.
+
+\subsection{Fourier averages over a singular measure}
+
+\begin{lemma}\label{le:kernel}
+Let $\rho$ be a positive measure of mass $w$ on $K$, let $0<t\le1$, and suppose that all balls of radius $t$ have $\rho$-mass at most $Q$. Then
+\begin{equation}\label{eq:kernel}
+ \int\int_{\zeta\in E,\,|\zeta|\asymp1/t}|\widehat\rho(\zeta)|^2\dd\zeta\dd\omega(E)\lesssim w\,t^{-m-\theta}\,Q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\chi$ be a smooth function with compact support that is equal to one on $K$. Then $\widehat\rho=\widehat\rho*\widehat\chi$, and by the Cauchy--Schwarz inequality $|\widehat\rho|^2\lesssim|\widehat\rho|^2*|\widehat\chi|$. So the left side of~\eqref{eq:kernel} is at most
+\[
+ C\int_{\R^n}|\widehat\rho(\xi)|^2N(\xi)\dd\xi,\qquad N(\xi)=\int\int_{\zeta\in E,\,|\zeta|\asymp1/t}|\widehat\chi(\zeta-\xi)|\dd\zeta\dd\omega(E).
+\]
+
+Let $|\xi|\asymp1/t$ with somewhat larger constants. For a unit vector $e$ and $0<u\le1$, the subspaces $E$ with $|\Pi_{E^\perp}e|\le u$ form a set of invariant measure $O(u^k)$. Cover this set by balls of radius $u$ with bounded overlap. There are $O(u^{k-D})$ of them, and each has $\omega$-mass $O(u^{D-\theta})$. So
+\begin{equation}\label{eq:capmass}
+ \omega\{E:|\Pi_{E^\perp}e|\le u\}\lesssim u^{k-\theta}.
+\end{equation}
+The function $\widehat\chi$ decays faster than any power. So the inner integral in $N(\xi)$ is at most $C_\ell(1+\operatorname{dist}(\xi,E))^{-\ell}$ for every $\ell$. Decompose according to $\operatorname{dist}(\xi,E)\le2^i$, $i\ge0$, and apply~\eqref{eq:capmass} with $e=\xi/|\xi|$ and $u\asymp2^it$. Since $\theta<k$, this gives $N(\xi)\lesssim t^{k-\theta}$. Together with $\int_{|\xi|\lesssim1/t}|\widehat\rho|^2\dd\xi\lesssim w\,t^{-n}Q$ we obtain $w\,t^{k-\theta-n}Q=w\,t^{-m-\theta}Q$.
+
+For all other $\xi$ we have $|\xi-\zeta|\gtrsim|\xi|+1/t$ in the integral, so $N(\xi)\lesssim(|\xi|+1/t)^{-\ell}$ for every $\ell$. As $|\widehat\rho|\le w$, their contribution is at most $C_\ell w^2t^\ell$ for every $\ell$. Since $K$ is covered by $O(t^{-n})$ balls of radius $t$, we have $w\lesssim t^{-n}Q$, and this contribution is also bounded by the right side of~\eqref{eq:kernel}.
+\end{proof}
+
+The next lemma replaces Lemma~\ref{le:zero}.
+
+\begin{lemma}\label{le:zeroexc}
+Let $\rho$ be a finite positive measure on $K$ with ball exponent $s$. For $\omega$-almost every $E$ the measure $(\Pi_E)_\#\rho$ has a continuous density on $E$, and this density vanishes at every point of $\Pi_E(S^j_{E^\perp})$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:kernel} with $Q=Ct^s$ and the Cauchy--Schwarz inequality in the frequency, the part of the projected density with frequencies $|\zeta|\asymp1/t$ has expected supremum with respect to $\omega$ at most
+\[
+ C\,t^{-m/2}\,t^{(s-m-\theta)/2}=C\,t^{(s-2m-\theta)/2}=C\,t^{(\delta-\alpha)/2}.
+\]
+Since $\delta>\alpha$, these numbers have a finite sum, and the density is continuous for $\omega$-almost every $E$.
+
+For the second statement we apply Lemma~\ref{le:slice} with $q=j$, so that $\dim W=p$. This is allowed because $0<\theta<j<k$. We consider one piece~\eqref{eq:slice} and repeat the proof of Lemma~\ref{le:zero}. With $p$ in place of $2m$, parts (a) and (b) there show that $(\Pi_W)_\#\rho$ has a density $g_W\in L^2(W)$ for almost every $W$, and that for $h=g_W$ and for $h=\min(g_W,M)$ the mean over $W$ of $\int_{|\xi|\asymp1/t}|\widehat h|^2\dd\xi$ is $O(t^{s-p})=O(t^\delta)$, uniformly in $M$. Inside $W$, the subspace $E$ has codimension $j$, and $\omega_W$ has ball exponent $mj-\theta$. So the function $N(\xi)$ of the previous proof, formed with $\omega_W$ in $W$, is $O(t^{j-\theta})$ for $|\xi|\asymp1/t$, and it decays rapidly elsewhere. Here we do not use a bound for the masses of balls. We keep the integral of $|\widehat h|^2$ over the annulus. The result is
+\[
+ \int\int\int_{\zeta\in E,\,|\zeta|\asymp1/t}|\widehat h(\zeta)|^2\dd\zeta\dd\omega_W(E)\dd W\lesssim t^{j-\theta+\delta}.
+\]
+Since $j-\theta=m-\alpha$, the expected supremum of this band in $E$ is $O(t^{-m/2}t^{(m-\alpha+\delta)/2})=O(t^{(\delta-\alpha)/2})$, uniformly in $M$. By Lemma~\ref{le:flag}, for each null section under consideration the set $(\Pi_WK-\Pi_Wx)\cap U$ has zero $j$-dimensional volume. So part (d) of the proof of Lemma~\ref{le:zero} applies without change and shows that the density of the projection of $\min(g_W,M)$ to $E$ vanishes on $\Pi_E(S^j_{E^\perp})$. The measures $\omega_W$ of one piece have bounded masses, so we can remove the truncation as in part (e). This proves the statement for almost every pair $(E,W)$ with respect to $\Lambda_i$. The pieces $\Lambda_i$ exhaust $\Lambda$, so it holds for $\omega$-almost every $E$.
+\end{proof}
+
+\subsection{The exponent of the projections}
+
+Let $\mu=\int\sigma_E\dd\omega(E)$, and define $q_t$, $f_t$, $p_t$ and $J$ as in Section~\ref{sub:masses}, now with the measure $\omega$ on the set of subspaces $E$. We claim that for almost every sample
+\begin{equation}\label{eq:fract}
+ J\ge\min(2s-\theta,\,s+m+2).
+\end{equation}
+The proof is the one of~\eqref{eq:product}, with the following changes. We have $J\ge s>2m+\theta$ at the start, since $s-2m-\theta=\delta-\alpha>0$. We take rational $b$ with
+\[
+ 2m+\theta<b<2m+4+\theta .
+\]
+For the integer $L$ in the definition of the records we now require $L(s-2m-\theta)/2>3$. The records, their number, and the restricted measures $\mu'$, $\nu'_E$ are defined as before, and Lemma~\ref{le:zeroexc} replaces Lemma~\ref{le:zero}. In~\eqref{eq:squares} the second estimate is unchanged, and Lemma~\ref{le:kernel} replaces the first one by $w\,t^{-m-\theta}\,\bar q_t$. So the band $|\xi|\asymp1/t$, $r^L\le t\le t_0$, contributes at most
+\[
+ C\,w\,r^{-\eta}\min\bigl(1,(r/t)^2\bigr)\,t^{(b-\theta)/2-m},
+\]
+and the bands with $t<r^L$ contribute at most $C\,w\,t^{(s-2m-\theta)/2}$ each. Since $0<(b-\theta)/2-m<2$, this gives
+\[
+ I_r\lesssim w\,r^{(b-\theta)/2-m-\eta}.
+\]
+The lower bound for the pairing and the return to the full masses use only the joint measure $\Gamma$ of the samples and remain valid. The result is
+\[
+ J\ge s+\min\bigl((J-\theta)/2,\,m+2\bigr),
+\]
+and this implies~\eqref{eq:fract}.
+
+By counting cubes, $\limsup_{r\to0}\log q_r/\log r\le n\le m+p+1$ for almost every sample. With $s=p+\delta$ and $\theta=j-m+\alpha$ we obtain
+\[
+ \liminf_{r\to0}\frac{\log p_r}{\log r}\ge\min(m-1+2\delta-\alpha,\,1+\delta).
+\]
+We claim that
+\begin{equation}\label{eq:room}
+ \min(m-1+2\delta-\alpha,\,1+\delta)>\frac{\alpha s}{\delta+\alpha}.
+\end{equation}
+Let $m\ge2$. The left side is greater than $1$, because $\alpha<\delta$. The right side is less than $1$ if $\alpha(s-1)<\delta$, and indeed $\alpha(s-1)<\gamma(p+\delta-1)=\delta(p+\delta-1)/p<\delta$. Let $m=1$. The left side is greater than $\delta$. The right side is less than $\delta$ if $\alpha(s-\delta)<\delta^2$, and indeed $\alpha(s-\delta)=\alpha p<\gamma p=\delta^2$.
+
+Fix $\tau$ strictly between the two sides of~\eqref{eq:room}. As in Section~\ref{sub:end}, we restrict the test measures to a set of samples of positive measure for which the projections $(\Pi_E)_\#\sigma_E$ have the common ball exponent $\tau$. We keep the notation $\sigma_E$. Then
+\begin{equation}\label{eq:mintau}
+ F_{r,R}\lesssim\min(R^s,r^\tau).
+\end{equation}
+
+\subsection{Translations in one piece}
+
+Apply Lemma~\ref{le:slice} with $q=j$, and take a piece $\Lambda_i$ for which the integral of the masses of the restricted test measures is positive. For $a\ge0$ put, as in the proof of Proposition~\ref{pr:translate},
+\[
+ \nu_{W,a}=\int_{G(W,m)}\bigl((\Pi_W)_\#\sigma_E\bigr)*\lambda_{U,a}\dd\omega_W(E),\qquad U=W\cap E^\perp .
+\]
+Fix $W$ and $\xi\in W$ with $|\xi|\asymp1/r$. By the argument for~\eqref{eq:capmass} inside $W$, the bin $|\Pi_U\xi|\asymp1/R$ has $\omega_W$-measure $O((r/R)^{j-\theta})$. We apply the Cauchy--Schwarz inequality. The remaining integral of $|\widehat{\sigma_E}|^2$ over the bin has a nonnegative integrand. So we may replace $\Lambda_i$ by the larger measure $\Lambda$ and change the order: first $E$ with respect to $\omega$, then $U$ uniformly in $G(E^\perp,j)$. Now Step~3 of the proof of Proposition~\ref{pr:translate}, with~\eqref{eq:mintau} in place of~\eqref{eq:rect}, bounds the total contribution of one bin by
+\begin{equation}\label{eq:cross}
+ C\Bigl(\frac rR\Bigr)^{j-\theta}R^{-j}r^{-m}\min(R^s,r^\tau)=C\,r^{-\alpha}R^{-p+\alpha}\min(R^s,r^\tau)\le C\,r^{-\alpha+\tau(\delta+\alpha)/s}.
+\end{equation}
+For the equality use $j-\theta=m-\alpha$. For the last inequality note that the power of $R$ is $s-p+\alpha=\delta+\alpha>0$ for $R\le r^{\tau/s}$ and $-p+\alpha<0$ for $R\ge r^{\tau/s}$, so the maximum is at $R=r^{\tau/s}$. By the choice of $\tau$ the exponent $-\alpha+\tau(\delta+\alpha)/s$ is positive. For the difference $\nu_{W,a}-\nu_{W,0}$ there is the additional factor $\min(1,a/R)^2$. As in Step~4 of that proof, the densities $g_{W,a}$ of $\nu_{W,a}$ satisfy
+\[
+ \int\|g_{W,a}-g_{W,0}\|_2^2\dd W\to0\qquad(a\to0).
+\]
+The measure $\nu_{W,0}$ is carried by $\Pi_WK$, and its integrated mass is positive. For $a>0$ we have $\nu_{W,a}(\Pi_WK)=0$ for almost every $W$ by Lemma~\ref{le:flag}, because the test measures are carried by points with null sections. All these measures live in a common bounded set, so convergence in $L^2$ implies convergence in $L^1$. This is a contradiction, and Theorem~\ref{th:except} is proved. \qed
+
+\section{The point is fixed first: proof of Theorem~\ref{th:point}}\label{sec:point}
+
+Let $m\ge1$, $1\le j<k$ and $p=m+j$. The set $G(p,j)$ has dimension $mj$. We first prove a statement about one function on $\R^p$.
+
+Let $\Psi$ be a radial Schwartz function on $\R^p$ with integral one whose Fourier transform is smooth, has compact support, and is equal to one near zero. Put $\Psi_t(y)=t^{-p}\Psi(y/t)$. For a bounded function $h$ with bounded support put
+\[
+ h_t=h*\Psi_t,\qquad f_t=h_t-h_{2t}\qquad(t\le1\text{ dyadic}).
+\]
+So the Fourier transform of $f_t$ is supported in an annulus $|\xi|\asymp1/t$, and $h_{t_0}=h_2+\sum_{t_0\le t\le1}f_t$.
+
+\begin{lemma}\label{le:planes}
+Let $F\subset\R^p$ be compact and let $h:\R^p\to[0,1]$ be a measurable function that vanishes outside $F$. Suppose that
+\begin{equation}\label{eq:decay}
+ \sum_{t\le1}t^{-\beta}\|f_t\|_2^2<\infty
+\end{equation}
+for some $\beta>0$. Then for Lebesgue-almost every $y$ with $h(y)>0$,
+\[
+ \dimH\{U\in G(p,j):\Hm^j(F\cap(y+U))=0\}\le mj-j .
+\]
+For $m=1$ this set of $U$ is empty for almost every such $y$.
+\end{lemma}
+
+\begin{proof}
+Let $d=mj$. For $U\in G(p,j)$ and dyadic $a\le1$ let $A_{U,a}$ denote the average
+\[
+ A_{U,a}g(y)=\int_Ug(y+au)\chi_U(u)\dd u ,
+\]
+where $\chi_U$ is a smooth radial probability density on the unit ball of $U$, the same for all $U$ up to rotation. Since $0\le h\le1$, we have $\|f_t\|_\infty+t\|\nabla f_t\|_\infty\lesssim1$. Fix $\kappa>0$ with $(j+2)\kappa<\beta$.
+
+\emph{Short radii, $a\le t$.} For all $U$ and all $a\le t$, $|A_{U,a}f_t(y)|$ is at most $f_t^*(y)=\sup_{|y'-y|\le t}|f_t(y')|$. Write $f_t=f_t*\Theta_t$ with a dilated Schwartz function $\Theta_t$ whose Fourier transform is one on the support of $\widehat{f_t}$. The function $\sup_{|y'-y|\le t}|\Theta_t(y')|$ has a bounded $L^1$ norm, so $\|f_t^*\|_2\lesssim\|f_t\|_2$. By Chebyshev's inequality the set where $f_t^*>t^\kappa$ has measure at most $Ct^{-2\kappa}\|f_t\|_2^2$. By~\eqref{eq:decay} these numbers have a finite sum. Hence for almost every $y$ and all sufficiently small $t$,
+\[
+ |A_{U,a}f_t(y)|\le t^\kappa\qquad\text{for all }U\text{ and all }a\le t .
+\]
+
+\emph{Long radii, $t<a\le1$.} We claim that
+\begin{equation}\label{eq:signed}
+ \int\int_{\R^p}|A_{U,a}f_t(y)|^2\dd y\dd U\lesssim(t/a)^j\|f_t\|_2^2 .
+\end{equation}
+Indeed, $A_{U,a}$ multiplies the Fourier transform by a function that decays faster than any power of $a|\Pi_U\xi|$. For $|\xi|\asymp1/t$ and $L\ge1$ the set of $U$ with $|\Pi_U\xi|\le L/a$ has measure $O((Lt/a)^j)$. Sum over dyadic $L$ and use Plancherel's theorem.
+
+For fixed $y$ the function $U\mapsto A_{U,a}f_t(y)$ has Lipschitz constant $O(a/t)$. To see this, for two subspaces $U$, $U'$ choose a rotation that maps $U$ to $U'$ and whose distance from the identity is at most a constant times the distance of $U$ and $U'$. It moves the points $au$ by at most $Ca$ times this distance, and $|\nabla f_t|\lesssim1/t$. Let
+\[
+ B_{t,a}(y)=\{U\in G(p,j):|A_{U,a}f_t(y)|>t^\kappa\}.
+\]
+If $U\in B_{t,a}(y)$, then $|A_{U',a}f_t(y)|>t^\kappa/2$ for all $U'$ in the ball of radius
+\[
+ \varrho=c\,t^\kappa\,(t/a)
+\]
+about $U$, where $c$ is a small constant. Take a maximal disjoint collection of such balls with centers in $B_{t,a}(y)$. The balls with the same centers and three times the radius cover $B_{t,a}(y)$. Each ball of radius $\varrho$ has measure at least a constant times $\varrho^d$, so the number of balls is at most $C\varrho^{-d}t^{-2\kappa}\int|A_{U,a}f_t(y)|^2\dd U$, and the sum of the $(d-j)$-th powers of their radii is at most
+\begin{equation}\label{eq:cover}
+ C\,\varrho^{-j}\,t^{-2\kappa}\int|A_{U,a}f_t(y)|^2\dd U .
+\end{equation}
+This bound is a measurable function of $y$ and does not depend on the choice of the balls. By~\eqref{eq:signed} its integral over $y$ is at most
+\[
+ C\,t^{-\kappa j}(a/t)^j\,t^{-2\kappa}\,(t/a)^j\,\|f_t\|_2^2=C\,t^{-(j+2)\kappa}\|f_t\|_2^2 .
+\]
+There are $O(1+|\log t|)$ dyadic numbers $a$ with $t<a\le1$. By~\eqref{eq:decay} and $(j+2)\kappa<\beta$, the sum over all $a$ and $t$ is finite. So for almost every $y$ the sum of~\eqref{eq:cover} over all $t<a\le1$ is finite. Let $\mathcal L(y)$ be the set of $U$ that belong to $\bigcup_{t<a\le1}B_{t,a}(y)$ for infinitely many $t$. The radii of the balls are at most $3ct^\kappa$ and tend to zero with $t$. Therefore $\Hm^{d-j}(\mathcal L(y))=0$ and $\dimH\mathcal L(y)\le d-j$. For $m=1$ we have $d=j$, and the sum of~\eqref{eq:cover} bounds the number of balls. A finite sum then means that $\bigcup_{t<a\le1}B_{t,a}(y)$ is empty for all small $t$, and $\mathcal L(y)$ is empty.
+
+\emph{Null sections.} Fix a point $y$ with $h(y)>0$ at which the estimates for short radii and for long radii hold and at which $h_t(y)\to h(y)$ as $t\to0$. Almost every $y$ with $h(y)>0$ has these properties. Let $U\notin\mathcal L(y)$. Then there is $t_1$, which depends on $y$ and $U$, such that $|A_{U,a}f_t(y)|\le t^\kappa$ for all $t\le t_1$ and all dyadic $a\le1$. Consequently, for $t_0'<t_0\le t_1$,
+\begin{equation}\label{eq:uniform}
+ \bigl|A_{U,a}h_{t_0'}(y)-A_{U,a}h_{t_0}(y)\bigr|\le\sum_{t<t_0}t^\kappa\lesssim t_0^\kappa\qquad\text{for all dyadic }a\le1 .
+\end{equation}
+Suppose that $\Hm^j(F\cap(y+U))=0$. Fix $a$ and let $t_0'\to0$. The functions $h_{t_0'}$ are uniformly bounded, and they tend to zero at every point outside the compact set $F$. So they tend to zero almost everywhere on $y+U$, and $A_{U,a}h_{t_0'}(y)\to0$ by dominated convergence. With~\eqref{eq:uniform},
+\[
+ |A_{U,a}h_{t_0}(y)|\lesssim t_0^\kappa\qquad\text{for all dyadic }a\le1 .
+\]
+Now let $a\to0$. The function $h_{t_0}$ is continuous, so $|h_{t_0}(y)|\lesssim t_0^\kappa$. Finally let $t_0\to0$. This gives $h(y)=0$, a contradiction. So every $U$ with $\Hm^j(F\cap(y+U))=0$ belongs to $\mathcal L(y)$, and the lemma is proved.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:point}]
+\emph{Step 1: subspaces of $W$.} Let $\rho$ be a probability measure on $K$ with ball exponent $s_0$, where $p<s_0<p+1$. We use parts (a) and (b) of the proof of Lemma~\ref{le:zero} with $p$ in place of $2m$ and $s_0$ in place of $s$, and with the truncation at $M=1$, which is the one in~\cite[Section~4]{hls}. For almost every $W\in G(n,p)$ the measure $(\Pi_W)_\#\rho$ has a density $g_W\in L^2(W)$. The function $h_W=\min(g_W,1)$ may be taken to vanish outside $F=\Pi_WK$, and the functions $f_t$ formed from $h_W$ satisfy
+\[
+ \int\|f_t\|_2^2\dd W\lesssim t^{s_0-p}.
+\]
+Hence~\eqref{eq:decay} holds with $\beta=(s_0-p)/2$ for almost every $W$. By Lemma~\ref{le:planes} in $W$, the set of $U\in G(W,j)$ with $\Hm^j(\Pi_WK\cap(y+U))=0$ has dimension at most $mj-j$ for Lebesgue-almost every $y$ with $h_W(y)>0$. The measure $(\Pi_W)_\#\rho$ is absolutely continuous, and $h_W$ is positive wherever $g_W$ is positive. So this holds for $y=\Pi_Wx$ for $\rho$-almost every $x$.
+
+The map $U\mapsto E=W\cap U^\perp$ is an isometry from $G(W,j)$ onto $G(W,m)$. If $E\in G(W,m)$ and $E^\perp\in Z^j_x$, then $\Pi_WK\cap(\Pi_Wx+U)$ has zero $j$-dimensional volume by Lemma~\ref{le:flag}. Therefore, for almost every $W$ and $\rho$-almost every $x$,
+\begin{equation}\label{eq:inW}
+ \dimH\{E\in G(W,m):E^\perp\in Z^j_x\}\le mj-j .
+\end{equation}
+The set of pairs $(W,x)$ for which~\eqref{eq:inW} fails is analytic, by the argument of Lemma~\ref{le:select}. By Fubini's theorem, for $\rho$-almost every $x$ the inequality~\eqref{eq:inW} holds for almost every $W\in G(n,p)$.
+
+\emph{Step 2: from $W$ to $\R^n$.} Fix such a point $x$. The set $\{E\in G(n,m):E^\perp\in Z^j_x\}$ is a Borel set. The slicing theorem~\cite[Theorem~3.1]{hls} says, in our notation: if $0<\theta<j$ and the intersection of a Borel set in $G(n,m)$ with $G(W,m)$ has dimension at most $mj-\theta$ for almost every $W\in G(n,m+j)$, then the set has dimension at most $mk-\theta$. By~\eqref{eq:inW} we may use every $\theta<j$. Letting $\theta$ tend to $j$, we get
+\[
+ \dimH Z^j_x\le mk-j\qquad\text{for }\rho\text{-almost every }x .
+\]
+
+\emph{Step 3: conclusion.} The set $X=\{x\in K:\dimH Z^j_x>mk-j\}$ is analytic. If $\dimH X>p$, then $X$ contains a compact set of dimension greater than $p$. By Frostman's lemma this compact set carries a probability measure $\rho$ with a ball exponent $s_0$, $p<s_0<p+1$. This contradicts Step~2. Hence $\dimH X\le p=m+j$.
+\end{proof}
+
+\section*{Acknowledgments}
+We thank Yuming He for the question about points that are alone on their sections, and for sharing earlier estimates and sharpness examples for it.
+
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{GoelPacking}
+D.~Goel,
+\emph{The $n-k+1$ dimension bound for singleton $k$-plane sections holds for every compact set of packing dimension at most $n-k+2$},
+version~2, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25714198}{doi:10.5281/zenodo.25714198}.
+
+\bibitem{GoelB}
+D.~Goel,
+\emph{In codimension two, the singleton section set of every compact set has dimension at most $3.4995$ for almost every $k$-plane, however large $k$ is},
+version~2, Zenodo (2026),
+\href{https://doi.org/10.5281/zenodo.25734541}{doi:10.5281/zenodo.25734541}.
+
+\bibitem{HJL}
+Y.~He, C.~Jian, and Y.~Liang,
+\emph{Visibility problem in higher dimensions},
+arXiv:2609.35388 (2026).
+
+\bibitem{hls}
+G.-D.~Hong, C.-W.~Liang, and C.-Y.~Shen,
+\emph{The Peres--Schlag projection problem and Kakeya maximal estimates},
+arXiv:2612.38571v1 (2026).
+
+\bibitem{Mattila}
+P.~Mattila,
+\emph{Fourier Analysis and Hausdorff Dimension},
+Cambridge Studies in Advanced Mathematics~150, Cambridge University Press, Cambridge, 2015.
+
+\bibitem{OR}
+T.~Orponen and A.~Rutar,
+\emph{Visibility problem in the plane},
+arXiv:2606.06965 (2026).
+
+\end{thebibliography}
+
+\end{document}
