@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "NullSec.theorem_1_2",
+    "NullSec.theorem_1_3",
+    "NullSec.proposition_1_4",
+    "NullSec.theorem_1_5",
+    "NullSec.theorem_1_5_consequence",
+    "NullSec.corollary_1_6_i",
+    "NullSec.corollary_1_6_ii"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

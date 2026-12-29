@@ -1,0 +1,23 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.2	113-118	NullSec.theorem_1_2	PROVED	As printed.	yes
+Theorem 1.3	122-127	NullSec.theorem_1_3	PROVED	As printed.	yes
+Proposition 1.4	131-136	NullSec.proposition_1_4	PROVED	As printed.	yes
+Theorem 1.5, the bound for m + j + delta	142-148	NullSec.theorem_1_5	PROVED	As printed, with both values of gamma.	yes
+Theorem 1.5, the consequence	149-151	NullSec.theorem_1_5_consequence	PROVED	As printed.	yes
+Corollary 1.6 (i)	160-163	NullSec.corollary_1_6_i	PROVED	As printed. Zero length means that the one-dimensional Hausdorff measure is zero.	yes
+Corollary 1.6 (ii)	164-169	NullSec.corollary_1_6_ii	PROVED	As printed.	yes
+Section 1, the dimension mk of G(n,k)	64	NullSec.dimH_grassmannian	PROVED	With the distance of the paper, the operator norm of the difference of the orthogonal projections.	no
+Section 1.1, the bound of Theorem 1.3 is attained	129-138	NullSec.sharp_theorem_1_3	PROVED	For a compact set of dimension m + j, every point of it has null sections for a set of subspaces of dimension mk.	no
+Section 1, the invariant probability measure on G(n,k)	64	NullSec.Grass.map_rotate_grassmannian; NullSec.Grass.instIsProbabilityMeasureGrassmannian	PROVED	The measure of the statements is a probability measure and invariant under rotations.	no
+Lemma 2.1, the last statement	207-213	NullSec.flag_null	PROVED	In graph coordinates. The identity of the two sets is not stated separately.	no
+Section 2.3, the relation of points and null sections is Borel	219-225	NullSec.measurableSet_null	PROVED	In graph coordinates, for compact sets and every real dimension d > 0.	no
+Lemma 2.2, measurable choice of test measures	227-233	NullSec.exists_kernel	PROVED	For a Borel relation between two finite-dimensional spaces, inside a compact set, with a given ball exponent and constant. The measures are concentrated on the points of the relation. That each is carried by a compact subset of them is not in Lean.	no
+Proposition 3.1, the contradiction that the proofs use	258-270	NullSec.no_null_of_rect	PROVED	In graph coordinates, for a compact set in the ball of radius 1/2 and a measure on the matrices with ball exponent mk - theta', where 0 <= theta' < theta < j. If the boxes have mass at most C r^(m-j+theta+eps) R^(2j-theta), the test measures on null sections are zero. For theta' = 0 this follows from the bound (3.1). The rate in part (i) and the printed form of part (ii) are not in Lean.	no
+Section 4.1, the case k <= 2j	339-351	NullSec.small_core	PROVED	In graph coordinates.	no
+Lemmas 4.1 and 5.3, projections of a fixed measure	357-359, 603-605	NullSec.pair_tendsto_zero	PROVED	In graph coordinates. The Gaussian pairings with measures on null sections tend to zero. A continuous density is not constructed.	no
+Sections 4.3 and 5.4, the products of the masses	406-425, 621-626	NullSec.exponent	PROVED	In graph coordinates, for the exponent min(2s - theta, s + m + 2) up to an arbitrarily small loss.	no
+Lemma 5.1, the slicing estimate of Hong, Liang and Shen	545-551	NullSec.slice	PROVED	In graph coordinates, for a family of measures with ball exponent mk - theta', giving slices with ball exponent mj - theta, where 0 <= theta' < theta < j. Proved in the library.	no
+Section 5.2, reduction to k <= p + 1	565-575	NullSec.reduce	PROVED	In graph coordinates.	no
+Lemma 5.2	579-584	NullSec.band_source	PROVED	In graph coordinates, with masses of dyadic cubes in place of balls.	no
+Sections 5.4 and 5.5, the end of the proof of Theorem 1.5	645-674	NullSec.except_core	PROVED	In graph coordinates, for k <= p + 1. With Lebesgue measure on the matrices it also gives Theorem 1.2 for j >= m.	no
+Section 6, the measures in the proof of Theorem 1.3	676-764	NullSec.point_core	PROVED	In graph coordinates. Let rho be a finite measure on K with ball exponent greater than m + j. For rho-almost every point x, a measure on the matrices with ball exponent greater than mk - j whose almost every plane has a null section through x is zero. The measure may depend measurably on x. Lemma 6.1 itself is not stated in Lean.	no
